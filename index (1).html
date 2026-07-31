@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tejas Rajurkar — AI Engineer</title>
+<meta name="description" content="Tejas Rajurkar is an AI engineer in Los Angeles building real-time, emotionally responsive AI agents and agentic commerce. Speaker at AI Engineer World's Fair and AI LA workshop host.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F0;
+  --panel:#FFFFFF;
+  --ink:#14171A;
+  --muted:#5C6570;
+  --line:#D9DED3;
+  --blue:#2B3FE4;
+  --blue-soft:#E4E8FF;
+  --amber:#C77A05;
+  --amber-soft:#FBEFD9;
+  --maxw:1060px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Spline Sans',system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+.mono{font-family:'Spline Sans Mono',monospace}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{font-family:'Spline Sans Mono',monospace;font-size:13px;text-decoration:none;color:var(--muted);transition:color .15s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
+.nav-cta{
+  background:var(--ink);color:#fff!important;padding:8px 16px;border-radius:6px;
+}
+.nav-cta:hover{background:var(--blue)}
+@media(max-width:680px){.nav-links li:not(:last-child){display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 72px;position:relative;overflow:hidden}
+.eyebrow{
+  font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--blue);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--blue)}
+h1{
+  font-family:'Archivo',sans-serif;font-weight:900;
+  font-size:clamp(38px,6.4vw,72px);
+  line-height:1.02;letter-spacing:-.035em;
+  max-width:15ch;
+}
+h1 em{font-style:normal;color:var(--blue)}
+.hero-sub{max-width:52ch;color:var(--muted);margin-top:26px;font-size:18px}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.hero-ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{
+  font-family:'Spline Sans Mono',monospace;font-size:14px;text-decoration:none;
+  padding:13px 22px;border-radius:8px;transition:all .15s;display:inline-block;
+}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#1F30C4;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+
+/* the agent — cursor-tracking face */
+.agent{
+  flex:0 0 auto;width:150px;height:150px;border-radius:20px;
+  background:var(--panel);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 8px 30px rgba(20,23,26,.06);
+}
+.agent svg{width:96px;height:96px}
+.agent-label{
+  position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);
+  font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;
+}
+.pupil{transition:transform .08s linear}
+.eyelid{transform-origin:center;transform:scaleY(0);transition:transform .09s ease}
+.blinking .eyelid{transform:scaleY(1)}
+@media(max-width:680px){.agent{display:none}}
+
+/* ---------- sections ---------- */
+section{padding:76px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:44px;gap:16px;flex-wrap:wrap}
+h2{
+  font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(26px,3.6vw,38px);
+  letter-spacing:-.03em;
+}
+.sec-note{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--muted)}
+
+/* speaking */
+.talks{display:grid;gap:14px}
+.talk{
+  display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 26px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.talk:hover{border-color:var(--blue);box-shadow:0 6px 24px rgba(43,63,228,.08)}
+.talk-date{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--muted);padding-top:3px}
+.talk h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.015em;margin-bottom:6px}
+.talk p{color:var(--muted);font-size:15.5px;max-width:58ch}
+.tag{
+  font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.04em;
+  padding:5px 11px;border-radius:100px;white-space:nowrap;
+}
+.tag-speaker{background:var(--blue-soft);color:var(--blue)}
+.tag-host{background:var(--amber-soft);color:var(--amber)}
+@media(max-width:680px){.talk{grid-template-columns:1fr}.talk-date{padding:0}}
+
+/* focus */
+.focus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.focus{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;
+}
+.focus .mono{font-size:12px;color:var(--blue);display:block;margin-bottom:10px;letter-spacing:.05em}
+.focus h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17px;margin-bottom:8px;letter-spacing:-.01em}
+.focus p{font-size:14.5px;color:var(--muted)}
+
+/* timeline — keyframe track */
+.track{position:relative;padding-left:34px}
+.track::before{
+  content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;
+  background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px);
+}
+.key{position:relative;padding-bottom:40px}
+.key:last-child{padding-bottom:0}
+.key::before{
+  content:"";position:absolute;left:-31px;top:7px;width:11px;height:11px;
+  background:var(--paper);border:2px solid var(--ink);transform:rotate(45deg);
+}
+.key.current::before{background:var(--blue);border-color:var(--blue)}
+.key-meta{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:5px}
+.key h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.015em}
+.key .org{color:var(--blue);font-weight:600}
+.key p{color:var(--muted);font-size:15.5px;max-width:62ch;margin-top:7px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+.about-grid p+p{margin-top:16px}
+.facts{display:grid;gap:0;align-self:start}
+.fact{padding:16px 0;border-bottom:1px solid var(--line)}
+.fact:first-child{border-top:1px solid var(--line)}
+.fact .mono{font-size:12px;color:var(--muted);display:block;margin-bottom:3px;letter-spacing:.05em}
+.fact div{font-weight:600;font-size:15.5px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+
+/* contact */
+.contact{padding:90px 0 100px;text-align:left}
+.contact h2{font-size:clamp(32px,5vw,54px);max-width:18ch}
+.contact-links{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">TEJAS RAJURKAR<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#speaking">Speaking</a></li>
+      <li><a href="#focus">Focus</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a class="nav-cta" href="mailto:tejas0898@gmail.com">Get in touch</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <div>
+        <div class="eyebrow">AI Engineer · Los Angeles</div>
+        <h1>I build AI agents that <em>see, respond,</em> and act in real time.</h1>
+        <p class="hero-sub">Lead AI Engineer at AMGI Studios, working at the intersection of LLMs, computer vision, and real-time animation. Currently building agentic commerce — from desire to purchase — at a stealth venture. Speaker, workshop host, and Tech Developers Ambassador at AI LA.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#speaking">Invite me to speak</a>
+          <a class="btn btn-ghost" href="mailto:tejas0898@gmail.com">tejas0898@gmail.com</a>
+        </div>
+      </div>
+      <div class="agent" id="agent" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none">
+          <rect x="10" y="14" width="76" height="68" rx="18" stroke="#14171A" stroke-width="3"/>
+          <line x1="48" y1="6" x2="48" y2="14" stroke="#14171A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="48" cy="4" r="3" fill="#2B3FE4"/>
+          <!-- eyes -->
+          <g id="eyeL">
+            <circle cx="34" cy="44" r="9" stroke="#14171A" stroke-width="3"/>
+            <circle class="pupil" cx="34" cy="44" r="3.6" fill="#2B3FE4"/>
+            <rect class="eyelid" x="24" y="41" width="20" height="6" rx="3" fill="#14171A"/>
+          </g>
+          <g id="eyeR">
+            <circle cx="62" cy="44" r="9" stroke="#14171A" stroke-width="3"/>
+            <circle class="pupil" cx="62" cy="44" r="3.6" fill="#2B3FE4"/>
+            <rect class="eyelid" x="52" y="41" width="20" height="6" rx="3" fill="#14171A"/>
+          </g>
+          <path id="mouth" d="M38 64 Q48 70 58 64" stroke="#14171A" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="agent-label">// emotionally responsive</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPEAKING -->
+<section id="speaking">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Speaking &amp; community</h2>
+      <span class="sec-note">talks, workshops &amp; ambassadorship</span>
+    </div>
+    <div class="talks">
+      <article class="talk">
+        <div class="talk-date">Mar 2026</div>
+        <div>
+          <h3>AI-Powered IDEs in Practice — with AWS</h3>
+          <p>Live session on accelerating software productivity with AI-native IDEs. Demonstrated practical workflows with Kiro, Cursor, and Claude Code alongside AWS solution architects, building a web application live with the audience. Del Rey Yacht Club, Marina Del Rey.</p>
+        </div>
+        <span class="tag tag-speaker">SPEAKER</span>
+      </article>
+      <article class="talk">
+        <div class="talk-date">Nov 2025</div>
+        <div>
+          <h3>Intro to llama.cpp — AI LA Hack Day</h3>
+          <p>Opened AI LA's inaugural, sold-out Hack Day with a hands-on workshop on llama.cpp: the practical foundations of running modern LLMs entirely on your own hardware. Teams spent the afternoon prototyping local-first, fully offline tools.</p>
+        </div>
+        <span class="tag tag-host">WORKSHOP HOST</span>
+      </article>
+      <article class="talk">
+        <div class="talk-date">Jun 2025</div>
+        <div>
+          <h3>AI Engineer World's Fair 2025</h3>
+          <p>Speaker at the leading conference for AI engineers, held June 3–5 in San Francisco — sharing work on generative AI and real-time interactive media from AMGI Studios.</p>
+        </div>
+        <span class="tag tag-speaker">SPEAKER</span>
+      </article>
+      <article class="talk">
+        <div class="talk-date">2026 —</div>
+        <div>
+          <h3>Tech Developers Ambassador — AI LA</h3>
+          <p>Helping grow the largest tech community in Los Angeles (30,000+ builders, engineers, and operators) through developer-first events, hands-on workshops, and hack days.</p>
+        </div>
+        <span class="tag tag-host">AMBASSADOR</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS -->
+<section id="focus">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What I work on</h2>
+      <span class="sec-note">four threads, one goal: agents that feel alive</span>
+    </div>
+    <div class="focus-grid">
+      <div class="focus">
+        <span class="mono">01 · AGENTS</span>
+        <h3>Emotionally responsive AI</h3>
+        <p>LLM-driven agents that perceive and react to people in real time, blending language, vision, and animation.</p>
+      </div>
+      <div class="focus">
+        <span class="mono">02 · VISION</span>
+        <h3>Computer vision</h3>
+        <p>Custom YOLO/CNN models deployed to edge platforms for real-time detection and interaction.</p>
+      </div>
+      <div class="focus">
+        <span class="mono">03 · LOCAL</span>
+        <h3>Local &amp; edge inference</h3>
+        <p>Running modern LLMs fully offline with llama.cpp — quantization, memory optimization, and local-first tooling.</p>
+      </div>
+      <div class="focus">
+        <span class="mono">04 · COMMERCE</span>
+        <h3>Agentic commerce</h3>
+        <p>Building the pipeline from desire to purchase — autonomous, character-driven commerce experiences.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <span class="sec-note">keyframes, 2017 → now</span>
+    </div>
+    <div class="track">
+      <div class="key current">
+        <div class="key-meta">2026 — PRESENT</div>
+        <h3>Founding Builder · <span class="org">Stealth</span></h3>
+        <p>Building agentic commerce, from desire to purchase.</p>
+      </div>
+      <div class="key current">
+        <div class="key-meta">2024 — PRESENT · LOS ANGELES</div>
+        <h3>Lead AI Engineer · <span class="org">AMGI Studios</span></h3>
+        <p>Leading initiatives that integrate generative AI with interactive media and real-time animation. Joined as AI Engineer in 2024; promoted to Lead in 2025. AMGI builds entertainment IP and games with proprietary real-time animation technology.</p>
+      </div>
+      <div class="key">
+        <div class="key-meta">2023 — 2024 · USC</div>
+        <h3>ML Researcher · <span class="org">USC Viterbi, IMSC</span></h3>
+        <p>Built custom YOLO CNN models for real-time solutions and integrated edge computing platforms to serve them, at the Integrated Media Systems Center.</p>
+      </div>
+      <div class="key">
+        <div class="key-meta">2023</div>
+        <h3>ML Engineer Intern · <span class="org">Dragonfruit AI</span></h3>
+        <p>Machine learning engineering for enterprise video intelligence.</p>
+      </div>
+      <div class="key">
+        <div class="key-meta">2022 — 2023 · USC</div>
+        <h3>Teaching Assistant · <span class="org">University of Southern California</span></h3>
+        <p>DSCI 510: Principles of Programming for Data Science — assignments, grading, and lab sessions.</p>
+      </div>
+      <div class="key">
+        <div class="key-meta">2019 — 2021 · INDIA</div>
+        <h3>Developer · <span class="org">Finzly</span></h3>
+        <p>Built scalable modular forms for online bank account opening (Java, Spring Boot, Angular, MySQL) and a voice-driven Open Banking PoC with AWS Lambda and Google Assistant.</p>
+      </div>
+      <div class="key">
+        <div class="key-meta">2017 — 2019 · PUNE</div>
+        <h3>Early years · <span class="org">OrganicBots &amp; Team Garudashwa</span></h3>
+        <p>Robotics, ML, and blockchain incubation; built a data acquisition system for an unmanned aerial aircraft as avionics engineer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm an AI engineer in Los Angeles specializing in real-time animation and emotionally responsive AI agents powered by LLMs and computer vision. At AMGI Studios, I lead work that merges generative AI with interactive media to make human–computer interaction feel less like software and more like a conversation.</p>
+        <p>Outside of work I'm active in the LA AI community — hosting hands-on workshops, speaking at conferences, and serving as a Tech Developers Ambassador at AI LA. I'm available for conference talks, panels, workshops, and hackathon judging.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="mono">EDUCATION</span><div>MS Data Science, USC · BE Computer Engineering, SPPU</div></div>
+        <div class="fact"><span class="mono">BASED IN</span><div>Los Angeles, California</div></div>
+        <div class="fact"><span class="mono">SPEAKS ON</span><div>Agents · Local LLMs · CV · AI-native dev tools</div></div>
+        <div class="fact"><span class="mono">OPEN TO</span><div>Talks · Panels · Workshops · Hackathon judging</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Let's build something</div>
+    <h2>Booking talks, judging hackathons, and always up to trade notes on agents.</h2>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:tejas0898@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/tejasrajurkar/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+    <span>© 2026 Tejas Rajurkar</span>
+    <span>Los Angeles, CA · <a href="mailto:tejas0898@gmail.com">tejas0898@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+// The agent: pupils track the cursor; blinks on an interval.
+(function(){
+  const agent=document.getElementById('agent');
+  if(!agent)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pupils=agent.querySelectorAll('.pupil');
+  if(!reduce){
+    document.addEventListener('pointermove',e=>{
+      const r=agent.getBoundingClientRect();
+      const cx=r.left+r.width/2, cy=r.top+r.height/2;
+      const dx=e.clientX-cx, dy=e.clientY-cy;
+      const d=Math.min(1,Math.hypot(dx,dy)/300);
+      const a=Math.atan2(dy,dx);
+      const x=Math.cos(a)*3.5*d, y=Math.sin(a)*3.5*d;
+      pupils.forEach(p=>p.style.transform=`translate(${x}px,${y}px)`);
+    },{passive:true});
+    setInterval(()=>{
+      agent.classList.add('blinking');
+      setTimeout(()=>agent.classList.remove('blinking'),140);
+    },3400+Math.random()*1800);
+  }
+})();
+</script>
+</body>
+</html>
