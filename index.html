@@ -3,8 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tejas Rajurkar — AI Engineer</title>
-<meta name="description" content="Tejas Rajurkar is an AI engineer in Los Angeles building real-time, emotionally responsive AI agents and agentic commerce. Speaker at AI Engineer World's Fair and AI LA workshop host.">
+<title>Tejas Rajurkar — Applied AI Engineer, Forward Deployed Engineer</title>
+<meta name="description" content="Tejas Rajurkar is an Applied AI Engineer and Forward Deployed Engineer in Los Angeles who takes multi-agent and generative AI systems from discovery to production.">
+<link rel="canonical" href="https://tejasrajurkar.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Tejas Rajurkar — Applied AI Engineer">
+<meta property="og:description" content="Tejas Rajurkar is an Applied AI Engineer and Forward Deployed Engineer in Los Angeles who takes multi-agent and generative AI systems from discovery to production.">
+<meta property="og:url" content="https://tejasrajurkar.github.io/">
+<meta property="og:image" content="https://tejasrajurkar.github.io/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tejas Rajurkar, Applied AI Engineer and Forward Deployed Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://tejasrajurkar.github.io/#page",
+   "url": "https://tejasrajurkar.github.io/",
+   "name": "Tejas Rajurkar",
+   "mainEntity": {
+    "@id": "https://tejasrajurkar.github.io/#tejas"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://tejasrajurkar.github.io/#tejas",
+   "name": "Tejas Rajurkar",
+   "url": "https://tejasrajurkar.github.io/",
+   "jobTitle": "Lead AI Engineer",
+   "description": "Tejas Rajurkar is an Applied AI Engineer and Forward Deployed Engineer in Los Angeles who takes multi-agent and generative AI systems from discovery to production.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Los Angeles",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "worksFor": {
+    "@type": "Organization",
+    "name": "AMGI Studios"
+   },
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "University of Southern California"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Savitribai Phule Pune University"
+    }
+   ],
+   "knowsAbout": [
+    "Multi-agent systems",
+    "LangGraph",
+    "Model Context Protocol",
+    "Retrieval-augmented generation",
+    "LLM evaluation",
+    "Agentic commerce",
+    "Computer vision",
+    "llama.cpp"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/tejasrajurkar/",
+    "https://github.com/TejasRajurkar"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Board Brawl AI",
+   "url": "https://boardbrawl-commentator.vercel.app/",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Web",
+   "description": "Voiced, move-by-move chess commentary written by an LLM and checked against engine facts.",
+   "author": {
+    "@id": "https://tejasrajurkar.github.io/#tejas"
+   }
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "name": "Visual Intelligence for Resilient Cities: Constraint-Aware Orchestration of Detectors and VLMs for Urban Disaster Understanding",
+   "author": {
+    "@id": "https://tejasrajurkar.github.io/#tejas"
+   },
+   "publication": {
+    "@type": "PublicationEvent",
+    "name": "IEEE International Conference on Big Data (BigData 2026)"
+   }
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -172,6 +262,11 @@ h2{
 .key .org{color:var(--blue);font-weight:600}
 .key p{color:var(--muted);font-size:15.5px;max-width:62ch;margin-top:7px}
 
+.key ul{list-style:none;margin-top:9px;display:grid;gap:8px}
+.key li{color:var(--muted);font-size:15.5px;max-width:68ch;padding-left:16px;position:relative}
+.key li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1px;background:var(--blue)}
+.key b{color:var(--ink);font-weight:600}
+
 /* about */
 .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
 .about-grid p+p{margin-top:16px}
@@ -201,14 +296,14 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">TEJAS RAJURKAR<span>.</span></a>
-    <ul class="nav-links">
+    <nav aria-label="Main"><ul class="nav-links">
       <li><a href="#speaking">Speaking</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#focus">Focus</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a class="nav-cta" href="mailto:tejas0898@gmail.com">Get in touch</a></li>
-    </ul>
+    </ul></nav>
   </div>
 </header>
 
@@ -219,9 +314,9 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
   <div class="wrap">
     <div class="hero-row">
       <div>
-        <div class="eyebrow">AI Engineer · Los Angeles</div>
+        <div class="eyebrow">Tejas Rajurkar · Applied AI Engineer · Los Angeles</div>
         <h1>I build AI agents that <em>see, respond,</em> and act in real time.</h1>
-        <p class="hero-sub">Lead AI Engineer at AMGI Studios, working at the intersection of LLMs, computer vision, and real-time animation. Currently building agentic commerce — from desire to purchase — at a stealth venture. Speaker, workshop host, and Tech Developers Ambassador at AI LA.</p>
+        <p class="hero-sub">Applied AI Engineer and Forward Deployed Engineer. I take ambiguous enterprise problems from technical discovery to production multi-agent systems. Lead AI Engineer at AMGI Studios, and an AI LA Ambassador who runs hands-on workshops.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#speaking">Invite me to speak</a>
           <a class="btn btn-ghost" href="mailto:tejas0898@gmail.com">tejas0898@gmail.com</a>
@@ -255,10 +350,26 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
 <section id="speaking">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Speaking &amp; community</h2>
-      <span class="sec-note">talks, workshops &amp; ambassadorship</span>
+      <h2>Speaking, judging &amp; research</h2>
+      <span class="sec-note">talks, workshops, hackathons &amp; a paper</span>
     </div>
     <div class="talks">
+      <article class="talk">
+        <div class="talk-date">Dec 2026</div>
+        <div>
+          <h3>Visual Intelligence for Resilient Cities — IEEE BigData 2026</h3>
+          <p>Constraint-aware orchestration of detectors and vision-language models for urban disaster understanding. Presented December 15, 2026.</p>
+        </div>
+        <span class="tag tag-speaker">PUBLICATION</span>
+      </article>
+      <article class="talk">
+        <div class="talk-date">2025 — 2026</div>
+        <div>
+          <h3>Hackathon judging</h3>
+          <p>Claude Impact Lab Los Angeles, IxDF San Francisco Design Hackathon, and the AI LA llama.cpp Hack Day.</p>
+        </div>
+        <span class="tag tag-host">JUDGE</span>
+      </article>
       <article class="talk">
         <div class="talk-date">Mar 2026</div>
         <div>
@@ -287,7 +398,7 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
         <div class="talk-date">2026 —</div>
         <div>
           <h3>Tech Developers Ambassador — AI LA</h3>
-          <p>Helping grow the largest tech community in Los Angeles (30,000+ builders, engineers, and operators) through developer-first events, hands-on workshops, and hack days.</p>
+          <p>Leading hands-on Claude, Codex, and llama.cpp workshops for a community of 30,000+ members.</p>
         </div>
         <span class="tag tag-host">AMBASSADOR</span>
       </article>
@@ -308,14 +419,14 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
       </video>
       <div>
         <span class="mono kicker">AGENTIC PIPELINE · 2026</span>
-        <h3>CommentatorAI: an AI chess commentator that can't make things up</h3>
-        <p class="lede">Turns any chess game into a voiced short-form reel. LLMs are bad at chess and confident about it, so here one model writes the words and a strict harness decides every fact.</p>
+        <h3>Board Brawl AI: chess commentary checked against the engine</h3>
+        <p class="lede">Turns chess games into voiced commentary and short videos. LLMs are bad at chess and confident about it, so an open-weight model writes the words and a strict harness supplies the facts.</p>
 
         <ul>
-          <li><b>Tool-grounded facts.</b> Stockfish evals, python-chess rules, Lichess opening stats and Maia's human-move odds go into a fact sheet before any text is written.</li>
-          <li><b>Evaluator–optimizer loop.</b> A validator checks every line against the sheet and sends failures back with the exact errors. What still fails is never published.</li>
-          <li><b>Routing and fallback.</b> Voice falls back from OpenRouter to Fish Audio when the free quota runs out; the writer waits out Groq rate limits.</li>
-          <li><b>Three reel formats</b> rendered with headless Chrome and ffmpeg: plain commentary, courtroom, and a battle format. 330 tests, $0 to run on free tiers.</li>
+          <li><b>Typed facts first.</b> Stockfish, python-chess, Lichess opening data and Maia-2's human-move odds build a fact sheet before any text is written.</li>
+          <li><b>Evaluator–optimizer loop.</b> A validator checks each line against the facts and allows up to two rewrites, raising the pass rate from 57% to 91% across 89 passages.</li>
+          <li><b>Open-weight models.</b> gpt-oss-120b and Qwen write the lines, with content-hashed caching, batched requests and text-to-speech failover. Covered by 330 automated tests.</li>
+          <li><b>In progress:</b> designing a ReAct agent with human-in-the-loop approvals, checkpoints, guarded tool calls and token budgets.</li>
         </ul>
         <div class="stack"><span>Python</span><span>FastAPI</span><span>Stockfish</span><span>python-chess</span><span>Groq · Qwen</span><span>Fish Audio</span><span>ffmpeg</span><span>React</span></div>
         <div class="hero-ctas">
@@ -336,28 +447,28 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
   <div class="wrap">
     <div class="sec-head">
       <h2>What I work on</h2>
-      <span class="sec-note">four threads, one goal: agents that feel alive</span>
+      <span class="sec-note">four threads, one goal: agents that hold up in production</span>
     </div>
     <div class="focus-grid">
       <div class="focus">
         <span class="mono">01 · AGENTS</span>
-        <h3>Emotionally responsive AI</h3>
-        <p>LLM-driven agents that perceive and react to people in real time, blending language, vision, and animation.</p>
+        <h3>Multi-agent systems</h3>
+        <p>Supervisor-worker agents in LangGraph with state, memory, tool calling, and knowledge graphs.</p>
       </div>
       <div class="focus">
-        <span class="mono">02 · VISION</span>
-        <h3>Computer vision</h3>
-        <p>Custom YOLO/CNN models deployed to edge platforms for real-time detection and interaction.</p>
-      </div>
-      <div class="focus">
-        <span class="mono">03 · LOCAL</span>
-        <h3>Local &amp; edge inference</h3>
-        <p>Running modern LLMs fully offline with llama.cpp — quantization, memory optimization, and local-first tooling.</p>
-      </div>
-      <div class="focus">
-        <span class="mono">04 · COMMERCE</span>
+        <span class="mono">02 · COMMERCE</span>
         <h3>Agentic commerce</h3>
-        <p>Building the pipeline from desire to purchase — autonomous, character-driven commerce experiences.</p>
+        <p>Shopping agents with tokenized credentials, human authorization, and checkout over UCP and MCP.</p>
+      </div>
+      <div class="focus">
+        <span class="mono">03 · EVALUATION</span>
+        <h3>LLM evaluation</h3>
+        <p>Replay tests, cost per request, and observability that show whether an agent did what it says it did.</p>
+      </div>
+      <div class="focus">
+        <span class="mono">04 · VISION &amp; LOCAL</span>
+        <h3>Computer vision &amp; local inference</h3>
+        <p>Detection and tracking at the edge, and modern LLMs running offline with llama.cpp.</p>
       </div>
     </div>
   </div>
@@ -372,24 +483,27 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
     </div>
     <div class="track">
       <div class="key current">
-        <div class="key-meta">2026 — PRESENT</div>
-        <h3>Founding Builder · <span class="org">Stealth</span></h3>
-        <p>Building agentic commerce, from desire to purchase.</p>
-      </div>
-      <div class="key current">
-        <div class="key-meta">2024 — PRESENT · LOS ANGELES</div>
+        <div class="key-meta">APR 2024 — PRESENT · LOS ANGELES</div>
         <h3>Lead AI Engineer · <span class="org">AMGI Studios</span></h3>
-        <p>Leading initiatives that integrate generative AI with interactive media and real-time animation. Joined as AI Engineer in 2024; promoted to Lead in 2025. AMGI builds entertainment IP and games with proprietary real-time animation technology.</p>
+        <ul>
+          <li>Led technical discovery and solution design with bank, Visa, and Mastercard stakeholders, turning requirements into architectures, integration plans, and demos.</li>
+          <li>Took a voice-enabled AI shopping agent from prototype to production for a bank pilot targeting <b>100K users</b>, integrating Mastercard Agent Pay and Visa Intelligent Commerce.</li>
+          <li>Architected an event-driven, multi-agent LangGraph backend with supervisor-worker delegation, memory, and knowledge graphs, plus RAG over user data with pgvector.</li>
+          <li>Built an MCP server that exposes the shopping agent to ChatGPT and Claude.</li>
+          <li>Secured agent payments with tokenized credentials and human-in-the-loop authorization; browser purchases take about <b>105 seconds</b>.</li>
+          <li>Cut inference cost per request by about <b>87%</b> ($0.24 to $0.03) with an evaluation framework that also caught a model falsely reporting success.</li>
+          <li>Built a hybrid two-tower recommender with LLM-based profiling, improving accuracy by <b>40%</b> (patent pending; first named inventor).</li>
+        </ul>
       </div>
       <div class="key">
-        <div class="key-meta">2023 — 2024 · USC</div>
-        <h3>ML Researcher · <span class="org">USC Viterbi, IMSC</span></h3>
-        <p>Built custom YOLO CNN models for real-time solutions and integrated edge computing platforms to serve them, at the Integrated Media Systems Center.</p>
+        <div class="key-meta">MAR 2023 — APR 2024 · LOS ANGELES</div>
+        <h3>Machine Learning Researcher · <span class="org">USC Viterbi, IMSC</span></h3>
+        <p>Built infrared object detection and tracking pipelines with PyTorch, YOLOv5, and DeepSORT. Improved mAP50:95 by 20%, reached 94.4 MOTP, and cut inference latency by 40% through edge optimization.</p>
       </div>
       <div class="key">
-        <div class="key-meta">2023</div>
-        <h3>ML Engineer Intern · <span class="org">Dragonfruit AI</span></h3>
-        <p>Machine learning engineering for enterprise video intelligence.</p>
+        <div class="key-meta">AUG 2023 — DEC 2023 · REMOTE</div>
+        <h3>ML &amp; Software Engineering Intern · <span class="org">Dragonfruit AI</span></h3>
+        <p>Built ML features and REST APIs in Python, Flask, and React for video analytics, improving model performance by 15% and doubling delivery speed.</p>
       </div>
       <div class="key">
         <div class="key-meta">2022 — 2023 · USC</div>
@@ -397,9 +511,9 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
         <p>DSCI 510: Principles of Programming for Data Science — assignments, grading, and lab sessions.</p>
       </div>
       <div class="key">
-        <div class="key-meta">2019 — 2021 · INDIA</div>
-        <h3>Developer · <span class="org">Finzly</span></h3>
-        <p>Built scalable modular forms for online bank account opening (Java, Spring Boot, Angular, MySQL) and a voice-driven Open Banking PoC with AWS Lambda and Google Assistant.</p>
+        <div class="key-meta">AUG 2020 — OCT 2021 · PUNE</div>
+        <h3>Software Engineer · <span class="org">Finzly</span></h3>
+        <p>Built a customer-facing Open Banking assistant with Google Dialogflow, plus Angular applications and 35+ REST APIs for payment and foreign exchange products used by U.S. banks.</p>
       </div>
       <div class="key">
         <div class="key-meta">2017 — 2019 · PUNE</div>
@@ -416,11 +530,15 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
     <div class="sec-head"><h2>About</h2></div>
     <div class="about-grid">
       <div>
-        <p>I'm an AI engineer in Los Angeles specializing in real-time animation and emotionally responsive AI agents powered by LLMs and computer vision. At AMGI Studios, I lead work that merges generative AI with interactive media to make human–computer interaction feel less like software and more like a conversation.</p>
-        <p>Outside of work I'm active in the LA AI community — hosting hands-on workshops, speaking at conferences, and serving as a Tech Developers Ambassador at AI LA. I'm available for conference talks, panels, workshops, and hackathon judging.</p>
+        <p>I'm an Applied AI Engineer in Los Angeles building production generative AI systems and multi-agent applications. I work with customers from the first discovery session through prototyping, integration, and production pilots, and I measure the results in cost, latency, and accuracy.</p>
+        <p>I'm also active in the LA AI community as an AI LA Ambassador, workshop host, and hackathon judge. I'm available for talks, panels, workshops, and judging.</p>
       </div>
       <div class="facts">
-        <div class="fact"><span class="mono">EDUCATION</span><div>MS Data Science, USC · BE Computer Engineering, SPPU</div></div>
+        <div class="fact"><span class="mono">EDUCATION</span><div>MS Applied Data Science, USC · BE Computer Engineering, Savitribai Phule Pune University</div></div>
+        <div class="fact"><span class="mono">GENERATIVE AI</span><div>LangGraph · MCP · RAG · pgvector · LLM evaluation · Claude · OpenAI · Gemini · llama.cpp</div></div>
+        <div class="fact"><span class="mono">PROGRAMMING</span><div>Python · TypeScript · C++ · Java · Go · SQL · FastAPI · React</div></div>
+        <div class="fact"><span class="mono">CLOUD</span><div>AWS · Bedrock · SageMaker · Kinesis · PostgreSQL · Terraform · Docker · Kubernetes</div></div>
+        <div class="fact"><span class="mono">MACHINE LEARNING</span><div>PyTorch · TensorFlow · object detection · two-tower recommenders</div></div>
         <div class="fact"><span class="mono">BASED IN</span><div>Los Angeles, California</div></div>
         <div class="fact"><span class="mono">SPEAKS ON</span><div>Agents · Local LLMs · CV · AI-native dev tools</div></div>
         <div class="fact"><span class="mono">OPEN TO</span><div>Talks · Panels · Workshops · Hackathon judging</div></div>
@@ -437,6 +555,7 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
     <div class="contact-links">
       <a class="btn btn-primary" href="mailto:tejas0898@gmail.com">Email me</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/tejasrajurkar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/TejasRajurkar" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
