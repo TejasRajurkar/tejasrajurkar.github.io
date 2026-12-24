@@ -84,225 +84,208 @@
   {
    "@type": "ScholarlyArticle",
    "name": "Visual Intelligence for Resilient Cities: Constraint-Aware Orchestration of Detectors and VLMs for Urban Disaster Understanding",
-   "author": {
-    "@id": "https://tejasrajurkar.github.io/#tejas"
-   },
+   "author": [
+    {
+     "@id": "https://tejasrajurkar.github.io/#tejas"
+    },
+    {
+     "@type": "Person",
+     "name": "Abdullah Alfarrarjeh"
+    },
+    {
+     "@type": "Person",
+     "name": "Nealson Setiawan"
+    },
+    {
+     "@type": "Person",
+     "name": "Minkyung Kim"
+    },
+    {
+     "@type": "Person",
+     "name": "Yash Bitla"
+    },
+    {
+     "@type": "Person",
+     "name": "Seon Ho Kim"
+    }
+   ],
    "publication": {
     "@type": "PublicationEvent",
     "name": "IEEE International Conference on Big Data (BigData 2026)"
-   }
+   },
+   "datePublished": "2026-12"
   }
  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#F2F4F0;
-  --panel:#FFFFFF;
-  --ink:#14171A;
-  --muted:#5C6570;
-  --line:#D9DED3;
-  --blue:#2B3FE4;
-  --blue-soft:#E4E8FF;
-  --amber:#C77A05;
-  --amber-soft:#FBEFD9;
-  --maxw:1060px;
-}
+:root{--cobalt:#2B3FE4;--ink:#12141C;--paper:#F2F4F0;--amber:#FFB224;--muted:#59606C;--bad:#FF8A7A;--good:#8FE3B0;--maxw:1240px;
+  --display:'Archivo',system-ui,sans-serif;--body:'Spline Sans',system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:'Spline Sans',system-ui,sans-serif;
-  font-size:17px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-::selection{background:var(--blue);color:#fff}
-a{color:inherit}
-.mono{font-family:'Spline Sans Mono',monospace}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+html{scroll-behavior:smooth;scroll-padding-top:67px}
+body{background:var(--paper);color:var(--ink);font:400 19px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--amber);color:var(--ink)}
+a{color:inherit;text-underline-offset:.18em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
+h1,h2{font-weight:850;font-stretch:112%;letter-spacing:-.04em}
+h1{font-size:clamp(42px,6.5vw,104px);line-height:.96}
+h2{font-size:clamp(36px,5.4vw,78px);line-height:1;max-width:15ch}
+h3{font-weight:800;letter-spacing:-.022em;line-height:1.12}
+section{padding:120px 0}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid currentColor;background:none;transition:background .15s,color .15s}
+.btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.fill{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.dark{background:var(--ink);color:#fff}
+.dark p{color:#C6CCD9}
 
-/* ---------- header ---------- */
-header{
-  position:sticky;top:0;z-index:50;
-  background:color-mix(in srgb,var(--paper) 88%,transparent);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:17px;letter-spacing:-.02em;text-decoration:none}
-.logo span{color:var(--blue)}
-.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
-.nav-links a{font-family:'Spline Sans Mono',monospace;font-size:13px;text-decoration:none;color:var(--muted);transition:color .15s}
-.nav-links a:hover,.nav-links a:focus-visible{color:var(--ink)}
-.nav-cta{
-  background:var(--ink);color:#fff!important;padding:8px 16px;border-radius:6px;
-}
-.nav-cta:hover{background:var(--blue)}
-@media(max-width:680px){.nav-links li:not(:last-child){display:none}}
+header{position:sticky;top:0;z-index:20;background:var(--cobalt);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{font:850 18px var(--display);font-stretch:112%;letter-spacing:-.02em;text-decoration:none}
+.links{display:flex;gap:28px;list-style:none;align-items:center;font-weight:500;font-size:16px}
+.links a:not(.btn){text-decoration:none}
+.links a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:2px}
+.links .btn{padding:7px 18px;font-size:16px}
 
-/* ---------- hero ---------- */
-.hero{padding:88px 0 72px;position:relative;overflow:hidden}
-.eyebrow{
-  font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--blue);
-  letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px;
-}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--blue)}
-h1{
-  font-family:'Archivo',sans-serif;font-weight:900;
-  font-size:clamp(38px,6.4vw,72px);
-  line-height:1.02;letter-spacing:-.035em;
-  max-width:15ch;
-}
-h1 em{font-style:normal;color:var(--blue)}
-.hero-sub{max-width:52ch;color:var(--muted);margin-top:26px;font-size:18px}
-.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.hero-ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
-.btn{
-  font-family:'Spline Sans Mono',monospace;font-size:14px;text-decoration:none;
-  padding:13px 22px;border-radius:8px;transition:all .15s;display:inline-block;
-}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:#1F30C4;transform:translateY(-1px)}
-.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:#fff}
+.hero{background:var(--cobalt);color:#fff;overflow:hidden;margin-top:-1px}
+.hero .wrap{padding-top:68px;padding-bottom:84px}
+.hero h1{max-width:13ch}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:56px;align-items:end}
+.hero p{font-size:21px;line-height:1.5;color:#E9ECFF}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;list-style:none}
+.strip a{display:block;text-decoration:none;font-weight:600;font-size:18px;line-height:1.3}
+.strip svg{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;margin-bottom:12px;transition:transform .25s}
+.strip a:hover svg{transform:translateY(-8px)}
+.strip span{display:block;font-weight:400;font-size:16px;color:#E3E7FF}
+symbol text{font-family:var(--display);font-weight:700}
+.fly{animation:fly 5s ease-in-out infinite alternate}@keyframes fly{from{transform:translate(-14px,8px)}to{transform:translate(16px,-8px)}}
+.trace{stroke-dasharray:1;animation:trace 5s linear infinite}@keyframes trace{from{stroke-dashoffset:1}60%,to{stroke-dashoffset:0}}
+.walk{animation:walk 7s ease-in-out infinite alternate}@keyframes walk{from{transform:translateX(-90px)}to{transform:translateX(110px)}}
+.lead{font-size:23px;line-height:1.5;margin-top:26px;max-width:50ch}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center;margin-top:104px}
+.step svg{width:100%;aspect-ratio:4/3;border-radius:18px;display:block}
+.step time{display:block;font-size:17px;color:var(--muted);margin-bottom:8px}
+.step h3{font-size:clamp(30px,3.6vw,48px)}
+.step p{margin-top:16px;max-width:54ch}
+.step .kept{font-weight:600}
+.night{background:#1D1550;color:#fff}
+.night p{color:#D5D0F0}
+.night .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 72px;margin-top:30px}
+.try{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;margin-top:72px;align-items:center}
+.city{width:100%;aspect-ratio:3/2;border-radius:18px;display:block}
+.city .lit,.city .wave,.city .sun,.city .moon{transition:opacity .4s}
+.city .moon,.try[data-time=l] .sun{opacity:0}.try[data-time=l] .moon{opacity:1}
+.try[data-power=l] .lit{opacity:.1}.try[data-signal=l] .wave{opacity:0}
+.knobs{display:grid;gap:12px;margin-bottom:30px}
+.knobs>div{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;font-weight:600}
+.knobs span{display:grid;grid-template-columns:1fr 1fr;border:2px solid #7C6CD0;border-radius:999px;overflow:hidden}
+.knobs button{background:none;border:0;padding:9px 8px;font-size:17px}
+.knobs button[aria-pressed=true]{background:var(--amber);color:var(--ink);font-weight:600}
+.plan{min-height:132px}
+.plan h3{font-size:30px}
+.plan p{margin-top:10px}
+.runs{list-style:none;margin-top:22px}
+.runs li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:2px solid #4A3C96}
+.runs b{white-space:nowrap}
+.by{margin-top:64px;font-size:17px;max-width:80ch}
 
-/* the agent — cursor-tracking face */
-.agent{
-  flex:0 0 auto;width:150px;height:150px;border-radius:20px;
-  background:var(--panel);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;position:relative;
-  box-shadow:0 8px 30px rgba(20,23,26,.06);
-}
-.agent svg{width:96px;height:96px}
-.agent-label{
-  position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);
-  font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;
-}
-.pupil{transition:transform .08s linear}
-.eyelid{transform-origin:center;transform:scaleY(0);transition:transform .09s ease}
-.blinking .eyelid{transform:scaleY(1)}
-@media(max-width:680px){.agent{display:none}}
+.brawl>p{font-size:21px;max-width:56ch;margin-top:26px}
+.spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin-top:72px;align-items:center}
+.spot img{width:100%;height:auto;display:block;border-radius:10px}
+.said{font:700 clamp(25px,2.9vw,38px)/1.22 var(--display);letter-spacing:-.022em;margin-top:10px;color:#fff!important}
+.said mark{background:none;color:inherit}
+.checked .said mark{color:var(--bad);text-decoration:line-through;text-decoration-thickness:3px}
+.verdict{margin-top:28px;display:grid;gap:18px;min-height:176px}
+.verdict div{padding-left:18px;border-left:4px solid var(--bad)}
+.verdict div+div{border-color:var(--good)}
+.verdict h3{font-size:18px;margin-bottom:4px;letter-spacing:-.01em}
+.verdict p{font-size:18px;line-height:1.45}
+.js .spot:not(.checked) .verdict div{visibility:hidden}
+.spot .row{margin-top:26px}
+.how{display:grid;grid-template-columns:300px minmax(0,1fr);gap:72px;margin-top:120px;align-items:center}
+.how video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+.how h3{font-size:clamp(28px,3.4vw,44px)}
+.how p{margin-top:18px;max-width:58ch}
+.how .row{margin-top:32px}
+.arch{margin-top:96px;background:var(--paper);color:var(--ink);border-radius:18px;padding:28px 30px}
+.arch figcaption{font:750 22px var(--display);letter-spacing:-.015em;margin-bottom:14px}
+.arch div{overflow-x:auto}
+.harness{width:100%;min-width:820px;height:auto;display:block}
 
-/* ---------- sections ---------- */
-section{padding:76px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:44px;gap:16px;flex-wrap:wrap}
-h2{
-  font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(26px,3.6vw,38px);
-  letter-spacing:-.03em;
+.beliefs{display:grid;gap:0;margin-top:64px}
+.beliefs div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:88px;padding:38px 0;border-top:2px solid var(--ink);align-items:baseline}
+.beliefs h3{font-size:clamp(28px,3.5vw,48px)}
+
+.people{background:var(--amber)}
+.rooms{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:52px 88px}
+.rooms h3{font-size:27px}
+.rooms p{margin-top:10px}
+.rooms time{display:block;font-size:17px;margin-bottom:6px}
+
+.record{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:88px}
+.record p{margin-top:22px;max-width:46ch}
+.record ol{list-style:none}
+.record li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:15px 0;border-top:2px solid var(--ink)}
+.record li span{color:var(--muted)}
+
+.contact{background:var(--cobalt);color:#fff;padding-bottom:64px}
+.contact h2{font-size:clamp(64px,13vw,190px);line-height:.88;max-width:none}
+.contact p{font-size:21px;margin-top:34px;max-width:46ch}
+.mail{display:inline-block;margin:34px 0 32px;font:700 clamp(21px,4.2vw,56px)/1.1 var(--display);letter-spacing:-.03em;text-decoration-thickness:3px;overflow-wrap:anywhere}
+.mail:hover{color:var(--amber)}
+footer{background:var(--cobalt);color:#E3E7FF;padding:0 0 34px;font-size:16px}
+
+@media(max-width:900px){
+  body{font-size:18px}section{padding:80px 0}.wrap{padding:0 22px}
+  .links li:not(:last-child){display:none}
+  .hero .top,.step,.spot,.how,.record,.rooms,.night .cols,.try{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero .top{gap:26px}.hero .wrap{padding-top:40px;padding-bottom:60px}
+  .strip{grid-template-columns:1fr 1fr;gap:24px 14px;margin-top:44px}
+  .step{margin-top:72px;gap:26px}
+  .how{margin-top:84px}.how video{max-width:300px}
+  .beliefs div{grid-template-columns:minmax(0,1fr);gap:12px}
+  .arch{padding:20px 16px}
 }
-.sec-note{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--muted)}
-
-/* speaking */
-.talks{display:grid;gap:14px}
-.talk{
-  display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:start;
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 26px;
-  transition:border-color .15s, box-shadow .15s;
-}
-.talk:hover{border-color:var(--blue);box-shadow:0 6px 24px rgba(43,63,228,.08)}
-.talk-date{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--muted);padding-top:3px}
-.talk h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.015em;margin-bottom:6px}
-.talk p{color:var(--muted);font-size:15.5px;max-width:58ch}
-.tag{
-  font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.04em;
-  padding:5px 11px;border-radius:100px;white-space:nowrap;
-}
-.tag-speaker{background:var(--blue-soft);color:var(--blue)}
-.tag-host{background:var(--amber-soft);color:var(--amber)}
-@media(max-width:680px){.talk{grid-template-columns:1fr}.talk-date{padding:0}}
-
-/* focus */
-.focus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.focus{
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;
-}
-.focus .mono{font-size:12px;color:var(--blue);display:block;margin-bottom:10px;letter-spacing:.05em}
-.focus h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17px;margin-bottom:8px;letter-spacing:-.01em}
-.focus p{font-size:14.5px;color:var(--muted)}
-
-/* projects */
-.project{display:grid;grid-template-columns:300px 1fr;gap:40px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px}
-.project video{width:100%;aspect-ratio:9/16;border-radius:12px;background:var(--ink);display:block}
-.project .mono.kicker{font-size:12px;color:var(--blue);letter-spacing:.05em;display:block;margin-bottom:10px}
-.project h3{font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.025em;line-height:1.1}
-.project .lede{color:var(--muted);margin-top:12px;max-width:56ch}
-.project ul{list-style:none;margin-top:22px;display:grid;gap:12px}
-.project li{font-size:15.5px;padding-left:20px;position:relative}
-.project li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;background:var(--blue);transform:rotate(45deg)}
-.project li b{font-weight:600}
-.arch{grid-column:1/-1;border-top:1px solid var(--line);padding-top:26px}
-.arch figcaption{font-size:12px;color:var(--blue);letter-spacing:.05em;margin-bottom:14px}
-.arch-scroll{overflow-x:auto}
-.harness{width:100%;min-width:760px;height:auto;display:block}
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.stack span{font-family:'Spline Sans Mono',monospace;font-size:11.5px;padding:5px 11px;border-radius:100px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
-.project .hero-ctas{margin-top:26px}
-@media(max-width:820px){.project{grid-template-columns:1fr}.project video{max-width:320px;margin:0 auto}}
-
-/* timeline — keyframe track */
-.track{position:relative;padding-left:34px}
-.track::before{
-  content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;
-  background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px);
-}
-.key{position:relative;padding-bottom:40px}
-.key:last-child{padding-bottom:0}
-.key::before{
-  content:"";position:absolute;left:-31px;top:7px;width:11px;height:11px;
-  background:var(--paper);border:2px solid var(--ink);transform:rotate(45deg);
-}
-.key.current::before{background:var(--blue);border-color:var(--blue)}
-.key-meta{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:5px}
-.key h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.015em}
-.key .org{color:var(--blue);font-weight:600}
-.key p{color:var(--muted);font-size:15.5px;max-width:62ch;margin-top:7px}
-
-.key ul{list-style:none;margin-top:9px;display:grid;gap:8px}
-.key li{color:var(--muted);font-size:15.5px;max-width:68ch;padding-left:16px;position:relative}
-.key li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1px;background:var(--blue)}
-.key b{color:var(--ink);font-weight:600}
-
-/* about */
-.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
-.about-grid p+p{margin-top:16px}
-.facts{display:grid;gap:0;align-self:start}
-.fact{padding:16px 0;border-bottom:1px solid var(--line)}
-.fact:first-child{border-top:1px solid var(--line)}
-.fact .mono{font-size:12px;color:var(--muted);display:block;margin-bottom:3px;letter-spacing:.05em}
-.fact div{font-weight:600;font-size:15.5px}
-@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
-
-/* contact */
-.contact{padding:90px 0 100px;text-align:left}
-.contact h2{font-size:clamp(32px,5vw,54px);max-width:18ch}
-.contact-links{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:var(--muted)}
-
-@media(prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
-  html{scroll-behavior:auto}
-}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s-air" viewBox="0 0 480 360"><rect width="480" height="360" fill="#7E8BE8"/><circle cx="392" cy="82" r="34" fill="#FFB224"/>
+  <g class="fly"><path d="M150 132L330 118L346 88H366L360 128L372 142L356 150L262 156L176 152Z" fill="#12141C"/><path d="M238 128L196 60H222L286 124ZM244 154L210 214H234L290 152Z" fill="#12141C"/><path d="M150 112V160" stroke="#12141C" stroke-width="6" stroke-linecap="round"/></g>
+  <path d="M0 262H480V360H0Z" fill="#12141C"/><path class="trace" pathLength="1" d="M0 312H60L78 288L98 334L116 312H176L196 296L214 312H262L284 278L308 340L326 312H388L404 300L420 312H480" fill="none" stroke="#FFB224" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="s-bank" viewBox="0 0 480 360"><rect width="480" height="360" fill="#12141C"/>
+  <path d="M36 44H374A22 22 0 0 1 396 66V112A22 22 0 0 1 374 134H72L36 160Z" fill="#fff"/><text x="60" y="98" font-size="25" fill="#12141C">Where did my money go?</text>
+  <path d="M150 186H402A22 22 0 0 1 424 208V322L388 300H150A22 22 0 0 1 128 278V208A22 22 0 0 1 150 186Z" fill="#7E8BE8"/><g fill="#12141C"><rect x="154" y="212" width="190" height="14" rx="7"/><rect x="154" y="237" width="120" height="14" rx="7"/><rect x="154" y="262" width="64" height="14" rx="7"/></g></symbol>
+<symbol id="s-heat" viewBox="0 0 480 360"><defs><radialGradient id="hot"><stop offset="0" stop-color="#FFF3C9"/><stop offset=".3" stop-color="#FFB224"/><stop offset=".65" stop-color="#D8452E"/><stop offset="1" stop-color="#3A1E7A" stop-opacity="0"/></radialGradient></defs>
+  <rect width="480" height="360" fill="#1D1550"/><path d="M0 92H480V360H0Z" fill="#2C1C66"/><path d="M0 212H480" stroke="#6A57B8" stroke-width="6" stroke-dasharray="44 32"/>
+  <g transform="translate(262 104)"><path d="M0 60Q2 40 24 36L52 12Q58 6 68 6H112Q122 6 128 13L146 35Q168 38 170 60V70H0Z" fill="#7A4FB0"/><circle cx="38" cy="70" r="16" fill="#D8452E"/><circle cx="132" cy="70" r="16" fill="#D8452E"/><ellipse cx="26" cy="48" rx="44" ry="34" fill="url(#hot)"/><ellipse cx="180" cy="66" rx="30" ry="16" fill="url(#hot)"/></g>
+  <g class="walk"><g transform="translate(150 246)"><path d="M0 60Q2 40 24 36L52 12Q58 6 68 6H112Q122 6 128 13L146 35Q168 38 170 60V70H0Z" fill="#5B6BE0"/><path d="M58 32L72 14H92V32ZM98 32V14H112L126 32Z" fill="#1D1550"/><circle cx="38" cy="70" r="16" fill="#8E5FC4"/><circle cx="132" cy="70" r="16" fill="#8E5FC4"/>
+    <path d="M-18 14V-10H8M162-10H188V14M188 76V100H162M8 100H-18V76" fill="none" stroke="#fff" stroke-width="6"/><rect x="-18" y="-46" width="98" height="28" rx="6" fill="#FFB224"/><text x="-7" y="-25" font-size="19" fill="#12141C">Electric</text></g></g></symbol>
+<symbol id="s-shop" viewBox="0 0 480 360"><rect width="480" height="360" fill="#FFB224"/><path d="M132 40H348V322L330 308L312 322L294 308L276 322L258 308L240 322L222 308L204 322L186 308L168 322L150 308L132 322Z" fill="#fff"/>
+  <g fill="#12141C"><text x="158" y="84" font-size="22">Running shoes</text><rect x="158" y="104" width="96" height="10" rx="5" opacity=".35"/><rect x="158" y="124" width="132" height="10" rx="5" opacity=".35"/><rect x="158" y="152" width="164" height="3"/><text x="158" y="188" font-size="22">OK to pay?</text></g>
+  <rect class="tap" x="158" y="212" width="164" height="56" rx="28" fill="#2B3FE4"/><text x="240" y="248" font-size="22" fill="#fff" text-anchor="middle">Yes, go on</text></symbol>
+<symbol id="s-lie" viewBox="0 0 480 360"><rect width="480" height="360" fill="#2B3FE4"/>
+  <rect x="44" y="56" width="392" height="108" rx="22" fill="#fff"/><circle cx="98" cy="110" r="26" fill="#1F9D5B"/><path d="M86 111L95 120L111 101" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#12141C"><text x="142" y="102" font-size="20" opacity=".65">The model</text><text x="142" y="132" font-size="27">All done!</text></g>
+  <rect x="44" y="196" width="392" height="108" rx="22" fill="#12141C"/><circle cx="98" cy="250" r="26" fill="#FF6B57"/><path d="M89 241L107 259M107 241L89 259" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g fill="#fff"><text x="142" y="242" font-size="20" opacity=".7">The checker</text><text x="142" y="272" font-size="27">No, it isn't.</text></g></symbol>
+</svg>
 
 <header>
-  <div class="wrap nav">
-    <a class="logo" href="#top">TEJAS RAJURKAR<span>.</span></a>
-    <nav aria-label="Main"><ul class="nav-links">
-      <li><a href="#speaking">Speaking</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#focus">Focus</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a class="nav-cta" href="mailto:tejas.rajurkar98@gmail.com">Get in touch</a></li>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Tejas Rajurkar</a>
+    <nav aria-label="Main"><ul class="links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Board Brawl AI</a></li>
+      <li><a href="#speaking">Talks</a></li>
+      <li><a href="#record">Background</a></li>
+      <li><a class="btn fill" href="mailto:tejas.rajurkar98@gmail.com">Say hello</a></li>
     </ul></nav>
   </div>
 </header>
@@ -312,286 +295,237 @@ footer,footer a{font-family:'Spline Sans Mono',monospace;font-size:12.5px;color:
 <!-- HERO -->
 <div class="hero">
   <div class="wrap">
-    <div class="hero-row">
-      <div>
-        <div class="eyebrow">Tejas Rajurkar · Applied AI Engineer · Los Angeles</div>
-        <h1>I build AI agents that <em>see, respond,</em> and act in real time.</h1>
-        <p class="hero-sub">Applied AI Engineer and Forward Deployed Engineer. I take ambiguous enterprise problems from technical discovery to production multi-agent systems. Lead AI Engineer at AMGI Studios, and an AI LA Ambassador who runs hands-on workshops.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#speaking">Invite me to speak</a>
-          <a class="btn btn-ghost" href="mailto:tejas.rajurkar98@gmail.com">tejas.rajurkar98@gmail.com</a>
-        </div>
-      </div>
-      <div class="agent" id="agent" aria-hidden="true">
-        <svg viewBox="0 0 96 96" fill="none">
-          <rect x="10" y="14" width="76" height="68" rx="18" stroke="#14171A" stroke-width="3"/>
-          <line x1="48" y1="6" x2="48" y2="14" stroke="#14171A" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="48" cy="4" r="3" fill="#2B3FE4"/>
-          <!-- eyes -->
-          <g id="eyeL">
-            <circle cx="34" cy="44" r="9" stroke="#14171A" stroke-width="3"/>
-            <circle class="pupil" cx="34" cy="44" r="3.6" fill="#2B3FE4"/>
-            <rect class="eyelid" x="24" y="41" width="20" height="6" rx="3" fill="#14171A"/>
-          </g>
-          <g id="eyeR">
-            <circle cx="62" cy="44" r="9" stroke="#14171A" stroke-width="3"/>
-            <circle class="pupil" cx="62" cy="44" r="3.6" fill="#2B3FE4"/>
-            <rect class="eyelid" x="52" y="41" width="20" height="6" rx="3" fill="#14171A"/>
-          </g>
-          <path id="mouth" d="M38 64 Q48 70 58 64" stroke="#14171A" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <span class="agent-label">// emotionally responsive</span>
-      </div>
+    <div class="top">
+      <h1>I build AI agents that think before they act.</h1>
+      <p>I'm Tejas Rajurkar, an Applied AI Engineer in Los Angeles. I build agents that shop, talk and handle money for people, and I build the checks that keep them honest.</p>
     </div>
+    <ul class="strip">
+        <li><a href="#aircraft"><svg aria-hidden="true"><use href="#s-air"/></svg>An aircraft with no pilot<span>Pune, 2017</span></a></li>
+        <li><a href="#banks"><svg aria-hidden="true"><use href="#s-bank"/></svg>A bank you can talk to<span>Pune, 2020</span></a></li>
+        <li><a href="#heat"><svg aria-hidden="true"><use href="#s-heat"/></svg>A camera that spots electric cars<span>Los Angeles, 2023</span></a></li>
+        <li><a href="#wallet"><svg aria-hidden="true"><use href="#s-shop"/></svg>An AI with a wallet<span>Los Angeles, now</span></a></li>
+    </ul>
   </div>
 </div>
 
-<!-- SPEAKING -->
-<section id="speaking">
+<!-- STORY -->
+<section id="story">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Speaking, judging &amp; research</h2>
-      <span class="sec-note">talks, workshops, hackathons &amp; a paper</span>
-    </div>
-    <div class="talks">
-      <article class="talk">
-        <div class="talk-date">Dec 2026</div>
-        <div>
-          <h3>Visual Intelligence for Resilient Cities — IEEE BigData 2026</h3>
-          <p>Constraint-aware orchestration of detectors and vision-language models for urban disaster understanding. Presented December 15, 2026.</p>
-        </div>
-        <span class="tag tag-speaker">PUBLICATION</span>
-      </article>
-      <article class="talk">
-        <div class="talk-date">2025 — 2026</div>
-        <div>
-          <h3>Hackathon judging</h3>
-          <p>Claude Impact Lab Los Angeles, IxDF San Francisco Design Hackathon, and the AI LA llama.cpp Hack Day.</p>
-        </div>
-        <span class="tag tag-host">JUDGE</span>
-      </article>
-      <article class="talk">
-        <div class="talk-date">Mar 2026</div>
-        <div>
-          <h3>AI-Powered IDEs in Practice — with AWS</h3>
-          <p>Live session on accelerating software productivity with AI-native IDEs. Demonstrated practical workflows with Kiro, Cursor, and Claude Code alongside AWS solution architects, building a web application live with the audience. Del Rey Yacht Club, Marina Del Rey.</p>
-        </div>
-        <span class="tag tag-speaker">SPEAKER</span>
-      </article>
-      <article class="talk">
-        <div class="talk-date">Nov 2025</div>
-        <div>
-          <h3>Intro to llama.cpp — AI LA Hack Day</h3>
-          <p>Opened AI LA's inaugural, sold-out Hack Day with a hands-on workshop on llama.cpp: the practical foundations of running modern LLMs entirely on your own hardware. Teams spent the afternoon prototyping local-first, fully offline tools.</p>
-        </div>
-        <span class="tag tag-host">WORKSHOP HOST</span>
-      </article>
-      <article class="talk">
-        <div class="talk-date">Jun 2025</div>
-        <div>
-          <h3>AI Engineer World's Fair 2025</h3>
-          <p>Speaker at the leading conference for AI engineers, held June 3–5 in San Francisco — sharing work on generative AI and real-time interactive media from AMGI Studios.</p>
-        </div>
-        <span class="tag tag-speaker">SPEAKER</span>
-      </article>
-      <article class="talk">
-        <div class="talk-date">2026 —</div>
-        <div>
-          <h3>Tech Developers Ambassador — AI LA</h3>
-          <p>Leading hands-on Claude, Codex, and llama.cpp workshops for a community of 30,000+ members.</p>
-        </div>
-        <span class="tag tag-host">AMBASSADOR</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Projects</h2>
-      <span class="sec-note">built on my own time</span>
-    </div>
-    <article class="project">
-      <video controls playsinline preload="metadata" poster="assets/commentator-poster.jpg" aria-label="Demo: a chess game told as a courtroom reel">
-        <source src="assets/commentator-demo.mp4" type="video/mp4">
-      </video>
-      <div>
-        <span class="mono kicker">AGENTIC PIPELINE · 2026</span>
-        <h3>Board Brawl AI: chess commentary checked against the engine</h3>
-        <p class="lede">Turns chess games into voiced commentary and short videos. LLMs are bad at chess and confident about it, so an open-weight model writes the words and a strict harness supplies the facts.</p>
-
-        <ul>
-          <li><b>Typed facts first.</b> Stockfish, python-chess, Lichess opening data and Maia-2's human-move odds build a fact sheet before any text is written.</li>
-          <li><b>Evaluator–optimizer loop.</b> A validator checks each line against the facts and allows up to two rewrites, raising the pass rate from 57% to 91% across 89 passages.</li>
-          <li><b>Open-weight models.</b> gpt-oss-120b and Qwen write the lines, with content-hashed caching, batched requests and text-to-speech failover. Covered by 330 automated tests.</li>
-          <li><b>In progress:</b> designing a ReAct agent with human-in-the-loop approvals, checkpoints, guarded tool calls and token budgets.</li>
-        </ul>
-        <div class="stack"><span>Python</span><span>FastAPI</span><span>Stockfish</span><span>python-chess</span><span>Groq · Qwen</span><span>Fish Audio</span><span>ffmpeg</span><span>React</span></div>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="https://boardbrawl-commentator.vercel.app" target="_blank" rel="noopener">Try the app</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/boardbrawl.official/" target="_blank" rel="noopener">See the reels</a>
-        </div>
-      </div>
-      <figure class="arch">
-        <figcaption class="mono">SYSTEM ARCHITECTURE</figcaption>
-        <div class="arch-scroll"><svg class="harness" viewBox="0 0 1000 356" role="img" aria-label="Architecture: a game goes through deterministic grounding tools into a typed fact sheet; a planner picks key moves; the LLM writer drafts lines that a validator checks against the fact sheet, with up to two rewrites before a failing line is cut; then text-to-speech, the web player and the reel renderer."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5C6570"/></marker></defs><g font-family="Spline Sans,sans-serif"><rect x="8" y="28" width="140" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="20" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">1 · INPUT</text><rect x="160" y="28" width="400" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="172" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">2 · GROUNDING</text><rect x="572" y="28" width="200" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="584" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">3 · GENERATION + GUARDRAIL</text><rect x="784" y="28" width="208" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="796" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">4 · DELIVERY</text><rect x="20" y="150" width="116" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="78.0" y="175.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Game</text><text x="78.0" y="191.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">PGN · chess.com</text><rect x="176" y="68" width="172" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="262.0" y="88.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">python-chess</text><text x="262.0" y="104.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">rules · legal moves</text><rect x="176" y="128" width="172" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="262.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Stockfish 19</text><text x="262.0" y="164.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">eval · best lines</text><rect x="176" y="188" width="172" height="46" rx="8" fill="#fff" stroke="#5C6570" stroke-dasharray="4 3"/><text x="262.0" y="208.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Lichess explorer</text><text x="262.0" y="224.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">opening stats</text><rect x="176" y="248" width="172" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="262.0" y="268.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Maia</text><text x="262.0" y="284.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">human-move odds</text><rect x="386" y="104" width="160" height="56" rx="8" fill="#E9ECE4" stroke="#D9DED3"/><text x="466.0" y="129.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Fact sheet</text><text x="466.0" y="145.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">typed JSON · Pydantic</text><rect x="386" y="214" width="160" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="466.0" y="239.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Moment planner</text><text x="466.0" y="255.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">picks key moves</text><rect x="588" y="68" width="168" height="56" rx="8" fill="#2B3FE4" stroke="#2B3FE4"/><text x="672.0" y="93.0" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">LLM writer</text><text x="672.0" y="109.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#E4E8FF">Groq · gpt-oss / Qwen</text><rect x="588" y="168" width="168" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="672.0" y="193.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Validator</text><text x="672.0" y="209.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">claims vs fact sheet</text><rect x="588" y="262" width="168" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="672.0" y="282.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Cut the line</text><text x="672.0" y="298.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">or code writes it (reels)</text><rect x="800" y="68" width="176" height="56" rx="8" fill="#fff" stroke="#5C6570" stroke-dasharray="4 3"/><text x="888.0" y="93.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Text-to-speech</text><text x="888.0" y="109.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">Fish S3 · 2nd route on 429</text><rect x="800" y="168" width="176" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="888.0" y="193.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Web player</text><text x="888.0" y="209.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">static · Vercel</text><rect x="800" y="254" width="176" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="888.0" y="279.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Reel renderer</text><text x="888.0" y="295.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">Chrome · ffmpeg</text></g><g stroke="#5C6570" stroke-width="1.3" fill="none" marker-end="url(#ar)"><path d="M136 178 C158 178 158 91 174 91"/><path d="M136 178 C158 178 158 151 174 151"/><path d="M136 178 C158 178 158 211 174 211"/><path d="M136 178 C158 178 158 271 174 271"/><path d="M348 91 C368 91 368 128 384 130"/><path d="M348 151 L384 136"/><path d="M348 211 L384 140"/><path d="M348 271 C368 271 368 146 384 144"/><path d="M466 160 L466 212"/><path d="M546 242 C566 242 566 98 586 96"/><path d="M546 132 C566 132 566 192 586 194"/><path d="M700 124 L700 166"/><path d="M644 168 L644 126"/><path d="M672 224 L672 260"/><path d="M756 196 C778 196 778 96 798 96"/><path d="M756 285 C780 285 780 102 798 100"/><path d="M888 124 L888 166"/><path d="M976 96 C996 96 996 282 978 282"/></g><text x="155" y="140" text-anchor="middle" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">moves</text><text x="364" y="104" text-anchor="middle" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">facts</text><text x="474" y="190" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570"></text><text x="706" y="148" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">draft</text><text x="638" y="148" text-anchor="end" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">rewrite ×2</text><text x="678" y="246" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">still fails</text><text x="778" y="150" text-anchor="middle" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">pass</text><text x="894" y="150" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">audio · timings</text><rect x="8" y="336" width="14" height="10" rx="2" fill="#2B3FE4"/><text x="28" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">LLM: the only model that writes text</text><rect x="270" y="336" width="14" height="10" rx="2" fill="#fff" stroke="#14171A"/><text x="290" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">runs locally</text><rect x="420" y="336" width="14" height="10" rx="2" fill="#fff" stroke="#5C6570" stroke-dasharray="3 2"/><text x="440" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">external API</text><rect x="540" y="336" width="14" height="10" rx="2" fill="#E9ECE4" stroke="#D9DED3"/><text x="560" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">data</text><text x="992" y="346" text-anchor="end" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">cached: engine evals · scripts · voice clips</text></svg></div>
-      </figure>
+    <h2>Four machines, one question</h2>
+    <p class="lead">I've worked on aircraft, banks, cameras and AI agents. It looks like a wandering career, but it kept coming back to the same question: when a machine tells you something, can you trust it?</p>
+    <article class="step" id="aircraft">
+      <svg aria-hidden="true"><use href="#s-air"/></svg>
+      <div><time>Pune, 2017 to 2019</time><h3>First, an aircraft with no pilot</h3><p>I started in robotics, then became the avionics engineer for Team Garudashwa, a group building an unmanned aircraft. My part was the system that recorded what the plane was doing in the air.</p><p>Nobody is up there to tell you what went wrong. You only have the data, so the data had better be right.</p><p class="kept">What I kept: if you can't see what a machine did, you can't fix it.</p></div>
+    </article>
+    <article class="step" id="banks">
+      <svg aria-hidden="true"><use href="#s-bank"/></svg>
+      <div><time>Pune, 2020 to 2021</time><h3>Then, a bank you can talk to</h3><p>At Finzly I built an assistant that let people ask about their money in plain language. I also built more than 35 APIs for the payment and currency products U.S. banks used.</p><p>People forgive a chatbot for a clumsy sentence. They don't forgive it for a wrong balance.</p><p class="kept">What I kept: with money, “it usually works” means it doesn't work.</p></div>
+    </article>
+    <article class="step" id="heat">
+      <svg aria-hidden="true"><use href="#s-heat"/></svg>
+      <div><time>Los Angeles, 2022 to 2024</time><h3>Next, a camera that spots electric cars</h3><p>I moved to Los Angeles for a master's at USC and joined a research project with a neat idea: point an infrared camera at traffic and count the electric cars. To your eye they look like any other car. In infrared, with no hot engine or exhaust, they stand out.</p><p>I trained models to spot them and follow each one from frame to frame, so nothing gets counted twice. We made them more accurate, and 40% faster. Then the same research was extended to find and count trucks.</p><p class="kept">What I kept: a confident wrong count is worse than no count, so measure the model.</p></div>
+    </article>
+    <article class="step" id="wallet">
+      <svg aria-hidden="true"><use href="#s-shop"/></svg>
+      <div><time>Los Angeles, 2024 to now</time><h3>Now, an AI with a wallet</h3><p>At AMGI Studios I lead the work on a shopping agent. You tell it what you want, out loud. It finds it, asks if it's OK to pay, and checks out through Visa's and Mastercard's new systems for AI agents. We took it from a prototype to a bank pilot aimed at 100,000 people.</p><p>All of it comes together here: a record of every step, real money, and a model that has to be right.</p><p class="kept">What I'm learning: the best agents know when to stop and ask you.</p></div>
+    </article>
+    <article class="step" id="lie">
+      <svg aria-hidden="true"><use href="#s-lie"/></svg>
+      <div><time>One test I still think about</time><h3>The model that said it was done</h3><p>We were comparing three AI models for that agent. One of them reported that a job had succeeded. It hadn't. There was no error and no hint of doubt, just a cheerful, wrong answer.</p><p>We caught it because we'd built something that checks. The same tests showed that a request costing us 24 cents could cost three.</p><p class="kept">That's the job, really. Anyone can build an agent that says it's done. I build the kind you can believe.</p></div>
     </article>
   </div>
 </section>
 
-<!-- FOCUS -->
+<!-- RESEARCH -->
+<section id="research" class="night">
+  <div class="wrap">
+    <h2>What can a camera tell you when the city goes dark?</h2>
+    <div class="cols">
+      <p>That's the question behind my paper at IEEE BigData 2026. After a hurricane or an earthquake, pictures matter most at the very moment the power and the phone network give up. Days after Hurricane Helene, two North Carolina counties still had 90% of their cell sites down. A drone can't ask the cloud for help if there's no way to reach it.</p>
+      <p>So we stopped asking which disaster it is, and asked what the camera has left: computing power, a signal, and time. That gives eight situations, and each needs a different mix of a small detector and a larger model that can describe what it sees. Then we mapped 27 real U.S. disasters onto it. Only six had lost their network, but those included the two deadliest.</p>
+    </div>
+    <div class="try" id="try" data-power="h" data-signal="h" data-time="s">
+      <svg class="city" viewBox="0 0 600 400" aria-hidden="true">
+        <rect width="600" height="400" fill="#33278A"/><circle class="sun" cx="96" cy="84" r="34" fill="#FFB224"/><path class="moon" d="M112 52a36 36 0 1 0 22 56a30 30 0 0 1-22-56Z" fill="#fff"/>
+        <path d="M0 400V250H74V206H150V278H196V176H278V250H330V218H404V290H452V236H528V268H600V400Z" fill="#12141C"/>
+        <g class="lit" fill="#FFB224"><path d="M18 272h14v16H18zM44 272h14v16H44zM18 306h14v16H18zM44 340h14v16H44zM92 228h14v16H92zM118 228h14v16h-14zM92 262h14v16H92zM118 296h14v16h-14zM92 330h14v16H92zM214 198h14v16h-14zM244 198h14v16h-14zM214 232h14v16h-14zM244 266h14v16h-14zM214 300h14v16h-14zM244 334h14v16h-14zM346 240h14v16h-14zM374 240h14v16h-14zM346 274h14v16h-14zM374 308h14v16h-14zM346 342h14v16h-14zM468 258h14v16h-14zM496 258h14v16h-14zM468 292h14v16h-14zM496 326h14v16h-14zM546 290h14v16h-14zM572 324h14v16h-14z"/></g>
+        <path d="M416 290L428 150L440 290M420 244H436M423 206H433" fill="none" stroke="#fff" stroke-width="5"/><circle cx="428" cy="146" r="8" fill="#fff"/>
+        <g class="wave" fill="none" stroke="#8FE3B0" stroke-width="6" stroke-linecap="round"><path d="M406 124a32 32 0 0 0 0 44M450 124a32 32 0 0 1 0 44M388 106a58 58 0 0 0 0 80M468 106a58 58 0 0 1 0 80"/></g>
+        <g class="fly"><path d="M226 92H318M240 92V80M304 92V80" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M216 78H264M280 78H328" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="250" y="86" width="44" height="26" rx="9" fill="#fff"/><circle cx="272" cy="114" r="10" fill="#2B3FE4" stroke="#fff" stroke-width="4"/></g></svg>
+      <div>
+        <div class="knobs" id="knobs" hidden>
+          <div>Power<span role="group" aria-label="Power" data-set="power"><button type="button" value="h" aria-pressed="true">Plenty</button><button type="button" value="l" aria-pressed="false">Very little</button></span></div>
+          <div>Signal<span role="group" aria-label="Signal" data-set="signal"><button type="button" value="h" aria-pressed="true">Good</button><button type="button" value="l" aria-pressed="false">Poor</button></span></div>
+          <div>Mission<span role="group" aria-label="Mission length" data-set="time"><button type="button" value="s" aria-pressed="true">Hours</button><button type="button" value="l" aria-pressed="false">Days</button></span></div>
+        </div>
+        <div aria-live="polite">
+          <div class="plan"><h3 id="regime">Connected Sprint</h3><p id="advice">The easy case. Spot things on the device, then ask the big model in the cloud right away.</p></div>
+          <ul class="runs"><li>Small detector, on the device <b>Always on</b></li><li>Larger model, on the device <b id="edge">Not needed</b></li><li>Largest model, in the cloud <b id="cloud">Straight away</b></li></ul>
+        </div>
+      </div>
+    </div>
+    <p class="by">“Visual Intelligence for Resilient Cities: Constraint-Aware Orchestration of Detectors and VLMs for Urban Disaster Understanding”. I'm the first author, with Abdullah Alfarrarjeh, Nealson Setiawan, Minkyung Kim, Yash Bitla and Seon Ho Kim. It's a framework, so the next step is proving it in the field.</p>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="projects" class="dark">
+  <div class="wrap brawl">
+    <h2>I built a commentator for my own blunders</h2>
+    <p>This one's for fun. I'm an average chess player on a good day, so I made Board Brawl AI: give it a game and it talks you through it, out loud, like someone who has had slightly too much coffee.</p>
+    <p>There was one problem. Language models love chess and are terrible at it. They'll describe a brilliant sacrifice that never happened, by a piece that isn't there. So mine has a rule: it may be as dramatic as it likes, but nothing goes out until the checker signs it off.</p>
+    <p>Here are three lines that got stopped at the door. See if you can catch them first.</p>
+    <div class="spot" id="spot">
+      <img src="assets/line-1.svg" width="480" height="480" alt="Board after Nd5+. The highlighted piece that just moved to d5 is a knight.">
+      <div>
+        <p>What the model wanted to say, shortened</p>
+        <p class="said">“Nd5+! <mark>The rook jumps into the line</mark>, uncovering an attack on the queen at g6.”</p>
+        <div class="row" id="spot-controls" hidden>
+          <button type="button" class="btn fill" id="check">Run the checker</button>
+          <button type="button" class="btn" id="next">Next line</button>
+        </div>
+        <div class="verdict" aria-live="polite">
+          <div><h3>What the checker said</h3><p id="why">It is the knight that moves, not the rook.</p></div>
+          <div><h3>What got through</h3><p id="fix">“Nd5+! The knight jumps, uncovering the rook's line on g6, so the queen is under fire.”</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how">
+      <video controls playsinline preload="none" poster="assets/commentator-poster.jpg" aria-label="Demo: a chess game argued out as a courtroom drama">
+        <source src="assets/commentator-demo.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h3>Same game, but it's a trial</h3>
+        <p>Once the facts were safe, I could get silly with the telling. In this version every bad move goes to court: White has a lawyer, Black has a lawyer, and the judge is a king with a gavel.</p>
+        <p>Underneath, it's stricter than it looks. Stockfish and friends work out what happened, and only then does an open-weight model (gpt-oss or Qwen) get to write. On the first try, 57% of its passages survive the checker. After it's told exactly what it got wrong, 91% do. The rest lose the offending sentence.</p>
+        <p>Next up is an agent that takes requests for games and drafts the whole video. It will stop and wait for a human before anything goes out, because I've met the internet.</p>
+        <div class="row">
+          <a class="btn fill" href="https://boardbrawl-commentator.vercel.app" target="_blank" rel="noopener">Watch a game</a>
+          <a class="btn" href="https://www.instagram.com/boardbrawl.official/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="arch">
+      <figcaption>For the people who scrolled here for the diagram</figcaption>
+      <div tabindex="0" role="group" aria-label="System architecture diagram, scrolls sideways on small screens"><svg class="harness" viewBox="0 0 1000 356" role="img" aria-label="Architecture: a game goes through deterministic grounding tools into a typed fact sheet; a planner picks key moves; the LLM writer drafts lines that a validator checks against the fact sheet, with up to two rewrites before a failing line is cut; then text-to-speech, the web player and the reel renderer."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5C6570"/></marker></defs><g font-family="Spline Sans,sans-serif"><rect x="8" y="28" width="140" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="20" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">1 · INPUT</text><rect x="160" y="28" width="400" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="172" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">2 · GROUNDING</text><rect x="572" y="28" width="200" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="584" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">3 · GENERATION + GUARDRAIL</text><rect x="784" y="28" width="208" height="296" rx="12" fill="#F2F4F0" stroke="#D9DED3"/><text x="796" y="48" font-size="10.5" font-family="Spline Sans Mono,monospace" fill="#5C6570" letter-spacing=".06em">4 · DELIVERY</text><rect x="20" y="150" width="116" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="78.0" y="175.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Game</text><text x="78.0" y="191.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">PGN · chess.com</text><rect x="176" y="68" width="172" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="262.0" y="88.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">python-chess</text><text x="262.0" y="104.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">rules · legal moves</text><rect x="176" y="128" width="172" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="262.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Stockfish 19</text><text x="262.0" y="164.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">eval · best lines</text><rect x="176" y="188" width="172" height="46" rx="8" fill="#fff" stroke="#5C6570" stroke-dasharray="4 3"/><text x="262.0" y="208.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Lichess explorer</text><text x="262.0" y="224.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">opening stats</text><rect x="176" y="248" width="172" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="262.0" y="268.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Maia</text><text x="262.0" y="284.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">human-move odds</text><rect x="386" y="104" width="160" height="56" rx="8" fill="#E9ECE4" stroke="#D9DED3"/><text x="466.0" y="129.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Fact sheet</text><text x="466.0" y="145.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">typed JSON · Pydantic</text><rect x="386" y="214" width="160" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="466.0" y="239.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Moment planner</text><text x="466.0" y="255.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">picks key moves</text><rect x="588" y="68" width="168" height="56" rx="8" fill="#2B3FE4" stroke="#2B3FE4"/><text x="672.0" y="93.0" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">LLM writer</text><text x="672.0" y="109.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#E4E8FF">Groq · gpt-oss / Qwen</text><rect x="588" y="168" width="168" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="672.0" y="193.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Validator</text><text x="672.0" y="209.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">claims vs fact sheet</text><rect x="588" y="262" width="168" height="46" rx="8" fill="#fff" stroke="#14171A"/><text x="672.0" y="282.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Cut the line</text><text x="672.0" y="298.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">or code writes it (reels)</text><rect x="800" y="68" width="176" height="56" rx="8" fill="#fff" stroke="#5C6570" stroke-dasharray="4 3"/><text x="888.0" y="93.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Text-to-speech</text><text x="888.0" y="109.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">Fish S3 · 2nd route on 429</text><rect x="800" y="168" width="176" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="888.0" y="193.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Web player</text><text x="888.0" y="209.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">static · Vercel</text><rect x="800" y="254" width="176" height="56" rx="8" fill="#fff" stroke="#14171A"/><text x="888.0" y="279.0" text-anchor="middle" font-size="13" font-weight="600" fill="#14171A">Reel renderer</text><text x="888.0" y="295.0" text-anchor="middle" font-size="10" font-family="Spline Sans Mono,monospace" fill="#5C6570">Chrome · ffmpeg</text></g><g stroke="#5C6570" stroke-width="1.3" fill="none" marker-end="url(#ar)"><path d="M136 178 C158 178 158 91 174 91"/><path d="M136 178 C158 178 158 151 174 151"/><path d="M136 178 C158 178 158 211 174 211"/><path d="M136 178 C158 178 158 271 174 271"/><path d="M348 91 C368 91 368 128 384 130"/><path d="M348 151 L384 136"/><path d="M348 211 L384 140"/><path d="M348 271 C368 271 368 146 384 144"/><path d="M466 160 L466 212"/><path d="M546 242 C566 242 566 98 586 96"/><path d="M546 132 C566 132 566 192 586 194"/><path d="M700 124 L700 166"/><path d="M644 168 L644 126"/><path d="M672 224 L672 260"/><path d="M756 196 C778 196 778 96 798 96"/><path d="M756 285 C780 285 780 102 798 100"/><path d="M888 124 L888 166"/><path d="M976 96 C996 96 996 282 978 282"/></g><text x="155" y="140" text-anchor="middle" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">moves</text><text x="364" y="104" text-anchor="middle" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">facts</text><text x="474" y="190" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570"></text><text x="706" y="148" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">draft</text><text x="638" y="148" text-anchor="end" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">rewrite ×2</text><text x="678" y="246" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">still fails</text><text x="778" y="150" text-anchor="middle" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">pass</text><text x="894" y="150" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">audio · timings</text><rect x="8" y="336" width="14" height="10" rx="2" fill="#2B3FE4"/><text x="28" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">LLM: the only model that writes text</text><rect x="270" y="336" width="14" height="10" rx="2" fill="#fff" stroke="#14171A"/><text x="290" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">runs locally</text><rect x="420" y="336" width="14" height="10" rx="2" fill="#fff" stroke="#5C6570" stroke-dasharray="3 2"/><text x="440" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">external API</text><rect x="540" y="336" width="14" height="10" rx="2" fill="#E9ECE4" stroke="#D9DED3"/><text x="560" y="346" text-anchor="start" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">data</text><text x="992" y="346" text-anchor="end" font-size="9.5" font-family="Spline Sans Mono,monospace" fill="#5C6570">cached: engine evals · scripts · voice clips</text></svg></div>
+    </figure>
+  </div>
+</section>
+
+<!-- BELIEFS -->
 <section id="focus">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>What I work on</h2>
-      <span class="sec-note">four threads, one goal: agents that hold up in production</span>
-    </div>
-    <div class="focus-grid">
-      <div class="focus">
-        <span class="mono">01 · AGENTS</span>
-        <h3>Multi-agent systems</h3>
-        <p>Supervisor-worker agents in LangGraph with state, memory, tool calling, and knowledge graphs.</p>
-      </div>
-      <div class="focus">
-        <span class="mono">02 · COMMERCE</span>
-        <h3>Agentic commerce</h3>
-        <p>Shopping agents with tokenized credentials, human authorization, and checkout over UCP and MCP.</p>
-      </div>
-      <div class="focus">
-        <span class="mono">03 · EVALUATION</span>
-        <h3>LLM evaluation</h3>
-        <p>Replay tests, cost per request, and observability that show whether an agent did what it says it did.</p>
-      </div>
-      <div class="focus">
-        <span class="mono">04 · VISION &amp; LOCAL</span>
-        <h3>Computer vision &amp; local inference</h3>
-        <p>Detection and tracking at the edge, and modern LLMs running offline with llama.cpp.</p>
-      </div>
+    <h2>Things I'll argue about over coffee</h2>
+    <div class="beliefs">
+      <div><h3>Sounding sure is not the same as being right</h3><p>A model tells you it finished the job in exactly the same tone whether it did or not. So don't ask it. Check the work, replay the run, and keep the receipts.</p></div>
+      <div><h3>An agent should know when to stop and ask</h3><p>Let it look around, compare and plan all it wants. The moment it's about to spend your money or speak in your name, it should put its hand up.</p></div>
+      <div><h3>Cheap is a feature</h3><p>At 24 cents a request you have a lovely demo. At three cents you have something people can use every day. The distance between them is most of the engineering.</p></div>
+      <div><h3>Your laptop is more capable than you think</h3><p>I teach workshops on running language models with no internet at all. Turn off the wifi, ask a question, and watch the room when it answers.</p></div>
+      <div><h3>Losing is not the same as lost</h3><p>I was once seven points behind in a chess game, with the engine giving me a 4% chance. I stayed calm and kept looking. My opponent slipped once, and I saw the checkmate. I try to debug the same way. <a href="https://boardbrawl-commentator.vercel.app/#04-keker6053-vs-blunder898-m46" target="_blank" rel="noopener">See how it ended</a></p></div>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
-<section id="work">
+<!-- SPEAKING -->
+<section id="speaking" class="people">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Experience</h2>
-      <span class="sec-note">keyframes, 2017 → now</span>
-    </div>
-    <div class="track">
-      <div class="key current">
-        <div class="key-meta">APR 2024 — PRESENT · LOS ANGELES</div>
-        <h3>Lead AI Engineer · <span class="org">AMGI Studios</span></h3>
-        <ul>
-          <li>Led technical discovery and solution design with bank, Visa, and Mastercard stakeholders, turning requirements into architectures, integration plans, and demos.</li>
-          <li>Took a voice-enabled AI shopping agent from prototype to production for a bank pilot targeting <b>100K users</b>, integrating Mastercard Agent Pay and Visa Intelligent Commerce.</li>
-          <li>Architected an event-driven, multi-agent LangGraph backend with supervisor-worker delegation, memory, and knowledge graphs, plus RAG over user data with pgvector.</li>
-          <li>Built an MCP server that exposes the shopping agent to ChatGPT and Claude.</li>
-          <li>Secured agent payments with tokenized credentials and human-in-the-loop authorization; browser purchases take about <b>105 seconds</b>.</li>
-          <li>Cut inference cost per request by about <b>87%</b> ($0.24 to $0.03) with an evaluation framework that also caught a model falsely reporting success.</li>
-          <li>Built a hybrid two-tower recommender with LLM-based profiling, improving accuracy by <b>40%</b> (patent pending; first named inventor).</li>
-        </ul>
-      </div>
-      <div class="key">
-        <div class="key-meta">MAR 2023 — APR 2024 · LOS ANGELES</div>
-        <h3>Machine Learning Researcher · <span class="org">USC Viterbi, IMSC</span></h3>
-        <p>Built infrared object detection and tracking pipelines with PyTorch, YOLOv5, and DeepSORT. Improved mAP50:95 by 20%, reached 94.4 MOTP, and cut inference latency by 40% through edge optimization.</p>
-      </div>
-      <div class="key">
-        <div class="key-meta">AUG 2023 — DEC 2023 · REMOTE</div>
-        <h3>ML &amp; Software Engineering Intern · <span class="org">Dragonfruit AI</span></h3>
-        <p>Built ML features and REST APIs in Python, Flask, and React for video analytics, improving model performance by 15% and doubling delivery speed.</p>
-      </div>
-      <div class="key">
-        <div class="key-meta">2022 — 2023 · USC</div>
-        <h3>Teaching Assistant · <span class="org">University of Southern California</span></h3>
-        <p>DSCI 510: Principles of Programming for Data Science — assignments, grading, and lab sessions.</p>
-      </div>
-      <div class="key">
-        <div class="key-meta">AUG 2020 — OCT 2021 · PUNE</div>
-        <h3>Software Engineer · <span class="org">Finzly</span></h3>
-        <p>Built a customer-facing Open Banking assistant with Google Dialogflow, plus Angular applications and 35+ REST APIs for payment and foreign exchange products used by U.S. banks.</p>
-      </div>
-      <div class="key">
-        <div class="key-meta">2017 — 2019 · PUNE</div>
-        <h3>Early years · <span class="org">OrganicBots &amp; Team Garudashwa</span></h3>
-        <p>Robotics, ML, and blockchain incubation; built a data acquisition system for an unmanned aerial aircraft as avionics engineer.</p>
-      </div>
+    <h2>Rooms I've talked in</h2>
+    <div class="rooms">
+      <article><time>December 2026</time><h3>IEEE BigData</h3><p>Where our paper on cameras, disasters and dead phone networks was presented. <a href="#research">Try the idea yourself</a>.</p></article>
+      <article><time>March 2026</time><h3>A yacht club, with AWS</h3><p>We built a web app live in front of the audience in Marina del Rey, using Kiro, Cursor and Claude Code. Live coding is a trust exercise. Live coding with an AI is two of them.</p></article>
+      <article><time>November 2025</time><h3>AI LA's first Hack Day</h3><p>It sold out, and I opened it with llama.cpp: how to run a modern language model on the machine in your bag. The teams spent the afternoon building tools that never touch the internet.</p></article>
+      <article><time>June 2025</time><h3>AI Engineer World's Fair</h3><p>San Francisco, three days, a great many lanyards. I spoke about our work at AMGI Studios on generative AI and interactive media that responds in real time.</p></article>
+      <article><time>2025 and 2026</time><h3>The judges' table</h3><p>Claude Impact Lab Los Angeles, the IxDF San Francisco Design Hackathon, and AI LA's llama.cpp Hack Day. The question I'd always ask: what happens when it's wrong?</p></article>
+      <article><time>Since 2026</time><h3>AI LA</h3><p>I'm an ambassador for a community of more than 30,000 people who like building things. If you're in Los Angeles and curious, come and find us.</p></article>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head"><h2>About</h2></div>
-    <div class="about-grid">
-      <div>
-        <p>I'm an Applied AI Engineer in Los Angeles building production generative AI systems and multi-agent applications. I work with customers from the first discovery session through prototyping, integration, and production pilots, and I measure the results in cost, latency, and accuracy.</p>
-        <p>I'm also active in the LA AI community as an AI LA Ambassador, workshop host, and hackathon judge. I'm available for talks, panels, workshops, and judging.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><span class="mono">EDUCATION</span><div>MS Applied Data Science, USC · BE Computer Engineering, Savitribai Phule Pune University</div></div>
-        <div class="fact"><span class="mono">GENERATIVE AI</span><div>LangGraph · MCP · RAG · pgvector · LLM evaluation · Claude · OpenAI · Gemini · llama.cpp</div></div>
-        <div class="fact"><span class="mono">PROGRAMMING</span><div>Python · TypeScript · C++ · Java · Go · SQL · FastAPI · React</div></div>
-        <div class="fact"><span class="mono">CLOUD</span><div>AWS · Bedrock · SageMaker · Kinesis · PostgreSQL · Terraform · Docker · Kubernetes</div></div>
-        <div class="fact"><span class="mono">MACHINE LEARNING</span><div>PyTorch · TensorFlow · object detection · two-tower recommenders</div></div>
-        <div class="fact"><span class="mono">BASED IN</span><div>Los Angeles, California</div></div>
-        <div class="fact"><span class="mono">SPEAKS ON</span><div>Agents · Local LLMs · CV · AI-native dev tools</div></div>
-        <div class="fact"><span class="mono">OPEN TO</span><div>Talks · Panels · Workshops · Hackathon judging</div></div>
-      </div>
+<!-- RECORD -->
+<section id="record">
+  <div class="wrap record">
+    <div>
+      <h2>The plain version</h2>
+      <p>For recruiters, robots, and anyone who skipped the story.</p>
+      <p>I work mostly in Python and TypeScript, with LangGraph, MCP, RAG and pgvector for agents, PyTorch for vision, llama.cpp for local models, and AWS, Docker and Kubernetes to keep it all standing. There's also a recommender system with a patent pending, on which I'm the first named inventor.</p>
+      <p>The full details are on <a href="https://www.linkedin.com/in/tejasrajurkar/" target="_blank" rel="noopener">LinkedIn</a>.</p>
     </div>
+    <ol>
+      <li><b>Lead AI Engineer, AMGI Studios</b><span>2024 to now</span></li>
+      <li><b>Machine Learning Researcher, USC Viterbi IMSC</b><span>2023 to 2024</span></li>
+      <li><b>ML and Software Engineering Intern, Dragonfruit AI</b><span>2023</span></li>
+      <li><b>Teaching Assistant, USC</b><span>2022 to 2023</span></li>
+      <li><b>Software Engineer, Finzly</b><span>2020 to 2021</span></li>
+      <li><b>OrganicBots and Team Garudashwa</b><span>2017 to 2019</span></li>
+      <li><b>MS Applied Data Science, University of Southern California</b><span>2023</span></li>
+      <li><b>BE Computer Engineering, Savitribai Phule Pune University</b><span>2020</span></li>
+    </ol>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="eyebrow">Let's build something</div>
-    <h2>Booking talks, judging hackathons, and always up to trade notes on agents.</h2>
-    <div class="contact-links">
-      <a class="btn btn-primary" href="mailto:tejas.rajurkar98@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/tejasrajurkar/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/TejasRajurkar" target="_blank" rel="noopener">GitHub</a>
+    <h2>Your move.</h2>
+    <p>Got an agent that needs to behave, or a stage that needs a speaker? Write to me.</p>
+    <a class="mail" href="mailto:tejas.rajurkar98@gmail.com">tejas.rajurkar98@gmail.com</a>
+    <div class="row">
+      <a class="btn" href="https://www.linkedin.com/in/tejasrajurkar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/TejasRajurkar" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
-    <span>© 2026 Tejas Rajurkar</span>
-    <span>Los Angeles, CA · <a href="mailto:tejas.rajurkar98@gmail.com">tejas.rajurkar98@gmail.com</a></span>
-  </div>
-</footer>
+<footer><div class="wrap">© 2026 Tejas Rajurkar, Los Angeles. Chess pieces by Colin M.L. Burnett.</div></footer>
 
 <script>
-// The agent: pupils track the cursor; blinks on an interval.
-(function(){
-  const agent=document.getElementById('agent');
-  if(!agent)return;
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pupils=agent.querySelectorAll('.pupil');
-  if(!reduce){
-    document.addEventListener('pointermove',e=>{
-      const r=agent.getBoundingClientRect();
-      const cx=r.left+r.width/2, cy=r.top+r.height/2;
-      const dx=e.clientX-cx, dy=e.clientY-cy;
-      const d=Math.min(1,Math.hypot(dx,dy)/300);
-      const a=Math.atan2(dy,dx);
-      const x=Math.cos(a)*3.5*d, y=Math.sin(a)*3.5*d;
-      pupils.forEach(p=>p.style.transform=`translate(${x}px,${y}px)`);
-    },{passive:true});
-    setInterval(()=>{
-      agent.classList.add('blinking');
-      setTimeout(()=>agent.classList.remove('blinking'),140);
-    },3400+Math.random()*1800);
-  }
-})();
+document.documentElement.classList.add('js');
+const $ = (id) => document.getElementById(id);
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+// The paper's eight operating regimes (its Table II), keyed by power, signal and mission length.
+const REGIMES = {
+  hhs: ['Connected Sprint', 'The easy case. Spot things on the device, then ask the big model in the cloud right away.', 'Not needed', 'Straight away'],
+  hhl: ['Connected Watch', 'Like a wildfire camera on a hilltop. Little changes from hour to hour, so check in with the cloud now and then.', 'Not needed', 'Now and then'],
+  hls: ['Autonomous Sprint', 'You’re on your own, but strong. Run both models on the device, side by side.', 'Side by side', 'Out of reach'],
+  hll: ['Autonomous Watch', 'On your own for days. Let the detector decide when the larger model should wake up.', 'When something shows up', 'Out of reach'],
+  lhs: ['Thin-Client Sprint', 'A small drone with a signal. Pick the frames that matter and send only those.', 'Too heavy', 'Chosen frames only'],
+  lhl: ['Thin-Client Watch', 'Send the alert now, and let the cloud fill in the story later.', 'Too heavy', 'Later'],
+  lls: ['Austere Sprint', 'The first flights after an earthquake. Every use of the larger model has to earn its battery.', 'Only when it’s worth it', 'Out of reach'],
+  lll: ['Austere Watch', 'The hardest case. The small detector keeps going and sends a few bytes at a time.', 'Rarely, or never', 'Out of reach'],
+};
+const tryIt = $('try');
+$('knobs').hidden = false;
+$('knobs').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const group = b.parentElement; tryIt.dataset[group.dataset.set] = b.value;
+  for (const x of group.children) x.setAttribute('aria-pressed', x === b);
+  const { power, signal, time } = tryIt.dataset;
+  ['regime', 'advice', 'edge', 'cloud'].forEach((id, i) => { $(id).textContent = REGIMES[power + signal + time][i]; });
+};
+
+// Real first drafts, checker messages and final lines from the project's logs. The drafts are shortened.
+const LINES = [
+  { img: 'line-1', alt: 'Board after Nd5+. The highlighted piece that just moved to d5 is a knight.', said: ['“Nd5+! ', 'The rook jumps into the line', ', uncovering an attack on the queen at g6.”'],
+    why: 'It is the knight that moves, not the rook.', fix: '“Nd5+! The knight jumps, uncovering the rook’s line on g6, so the queen is under fire.”' },
+  { img: 'line-2', alt: 'Board after g3. The piece on h2 is a black bishop.', said: ['“What about g3! It eyes ', 'the pawn on h2', ', threatening Kxh2.”'],
+    why: 'There is no pawn on h2; that is a bishop.', fix: '“g3! Nice little push, it threatens Kxh2.”' },
+  { img: 'line-3', alt: 'Board after Qe6 in Paul Morphy’s Opera Game.', said: ['“Qe6! Wait, ', 'the duke just blundered', ', hanging his rook on d7.”'],
+    why: 'Qe6 was not a blunder; the label is “good”.', fix: '“Qe6, and suddenly the rook on d7 is hanging, because White can take it with Bxd7+, a nasty surprise.”' },
+];
+const spot = $('spot'); let at = 0;
+$('spot-controls').hidden = false;
+$('check').onclick = () => { spot.classList.add('checked'); $('check').disabled = true; $('check').textContent = 'Caught'; };
+$('next').onclick = () => {
+  const l = LINES[at = (at + 1) % LINES.length], img = spot.querySelector('img');
+  spot.classList.remove('checked'); $('check').disabled = false; $('check').textContent = 'Run the checker';
+  img.src = `assets/${l.img}.svg`; img.alt = l.alt;
+  spot.querySelector('.said').replaceChildren(l.said[0], el('mark', l.said[1]), l.said[2]);
+  $('why').textContent = l.why; $('fix').textContent = l.fix;
+};
 </script>
 </body>
 </html>
